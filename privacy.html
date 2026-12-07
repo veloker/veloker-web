@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloker – Privacy Policy, Terms of Service & Account Deletion</title>
+  <style>
+    :root { --bg: #070B10; --card: #101620; --text: #E5E7EB; --muted: #9CA3AF; --accent: #38BDF8; --border: rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.65; padding: 24px 16px 60px; }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .brand { font-size: 22px; font-weight: 800; color: #fff; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    select { background: var(--card); color: #fff; border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 14px; cursor: pointer; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+    h1 { font-size: 23px; margin-bottom: 8px; color: #fff; }
+    h2 { font-size: 17px; color: var(--accent); margin: 20px 0 8px; }
+    p, li { font-size: 15px; color: var(--text); margin-bottom: 10px; }
+    ul { padding-left: 20px; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.12); color: var(--accent); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/" class="brand">VELOKER<span>.COM</span></a>
+      <select id="langSelect" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="vi">🇻🇳 Tiếng Việt</option>
+        <option value="zh">🇨🇳 中文</option>
+        <option value="ja">🇯🇵 日本語</option>
+        <option value="ko">🇰🇷 한국어</option>
+        <option value="id">🇮🇩 Bahasa Indonesia</option>
+        <option value="ar">🇸🇦 العربية</option>
+        <option value="pt">🇧🇷 Português</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="fr">🇫🇷 Français</option>
+        <option value="de">🇩🇪 Deutsch</option>
+        <option value="ru">🇷🇺 Русский</option>
+      </select>
+    </header>
+
+    <div id="dynamicCard" class="card"></div>
+
+    <div id="enStandardCard" class="card">
+      <span class="badge">Official Legal Standard (Google Play & App Store) • Effective Dec 7, 2026</span>
+      <h1>Veloker – Privacy Policy, Terms of Service & Community Guidelines</h1>
+      <p class="meta">Website: https://veloker.com • Support & Legal Contact: support@veloker.com</p>
+
+      <h2>1. Data Collection & Unique Privacy Protection</h2>
+      <ul>
+        <li><strong>Account & Content Data:</strong> Email address, display name, profile photo, and content you voluntarily upload (posts, Velok Video, messages).</li>
+        <li><strong>Owner Image Consent Protection:</strong> Veloker enforces strict personal likeness protection. Close-up media featuring identifiable third-party faces requires owner consent before public display.</li>
+        <li><strong>Private Social Discovery:</strong> Optional dating and astrology modules run privately in the background, concealing exact age and sensitive attributes from public feeds.</li>
+      </ul>
+
+      <h2>2. Permanent Account & Data Deletion</h2>
+      <ul>
+        <li><strong>In-App Deletion:</strong> Open Veloker → go to <strong>Settings → Delete Account Permanently</strong> and confirm.</li>
+        <li><strong>Web / Email Deletion Request:</strong> Email <strong>support@veloker.com</strong> from your registered email with the subject <em>"Account Deletion Request"</em>. All personal data, media, and associated Velar balances will be permanently deleted within 7 days.</li>
+      </ul>
+
+      <h2>3. Safety Standards & Content Moderation</h2>
+      <ul>
+        <li>Veloker maintains a strict <strong>zero-tolerance policy</strong> against harassment, scams, severe abuse, and fake accounts.</li>
+        <li>Every user has instant access to <strong>Block User</strong> and <strong>Report Content</strong> tools; reported violations are reviewed and removed within 24 hours.</li>
+      </ul>
+
+      <h2>4. Terms of Service, Velar Units & Affiliate Links</h2>
+      <ul>
+        <li><strong>Eligibility:</strong> Users must be at least 13 years old (16+ where required by local law, and 18+ for optional dating features).</li>
+        <li><strong>Velar Virtual Units:</strong> <strong>Velar</strong> is an internal utility and reward unit used solely inside Veloker. It is not legal tender or a financial security.</li>
+        <li><strong>Affiliate Links:</strong> Shopping recommendations redirect to licensed third-party e-commerce platforms via an in-app browser; Veloker does not act as a payment escrow intermediary.</li>
+      </ul>
+    </div>
+
+    <footer>© 2026 Veloker (veloker.com). All rights reserved. • Contact: support@veloker.com</footer>
+  </div>
+
+  <script>
+    const translations = {
+      vi: {
+        dir: "ltr", badge: "Bản Tiếng Việt • Hiệu lực 07/12/2026",
+        title: "Chính Sách Quyền Riêng Tư, Điều Khoản & Xóa Tài Khoản Veloker",
+        s1t: "1. Dữ liệu thu thập & Bảo vệ hình ảnh chính chủ",
+        s1: ["Thu thập email đăng ký, tên hiển thị, ảnh đại diện và nội dung người dùng chủ động đăng tải (bài viết, Velok Video, tin nhắn).", "Bảo vệ hình ảnh chính chủ: Hình ảnh/video cận cảnh khuôn mặt người khác được kiểm duyệt và yêu cầu chính chủ cấp phép trước khi công khai.", "Tính năng kết nối riêng tư (hẹn hò, chiêm tinh) chạy ngầm bảo mật, ẩn tuổi thật và thông tin nhạy cảm."],
+        s2t: "2. Hướng dẫn Xóa Tài Khoản Vĩnh Viễn",
+        s2: ["Ngay trong ứng dụng: Mở Veloker → Cài đặt → Xóa tài khoản vĩnh viễn và xác nhận.", "Qua Email/Web: Gửi yêu cầu từ email đã đăng ký tới support@veloker.com với tiêu đề 'Yêu cầu xóa tài khoản'. Toàn bộ dữ liệu và số dư Velar sẽ được xóa vĩnh viễn trong 7 ngày."],
+        s3t: "3. Tiêu chuẩn An toàn & Kiểm duyệt",
+        s3: ["Nghiêm cấm tuyệt đối nội dung lừa đảo, giả mạo, hành vi quấy rối và ngôn từ thù ghét.", "Hỗ trợ công cụ Chặn tài khoản và Báo cáo vi phạm ngay lập tức; xử lý gỡ bỏ vi phạm trong 24 giờ."],
+        s4t: "4. Điều khoản Dịch vụ, Đơn vị Velar & Liên kết Đối tác",
+        s4: ["Độ tuổi sử dụng từ 13+ (18+ cho tính năng hẹn hò).", "Velar là đơn vị điểm thưởng nội bộ trong ứng dụng Veloker, không phải tiền tệ pháp định.", "Liên kết mua sắm dẫn sang đối tác thương mại chính hãng; Veloker không giữ tiền trung gian."]
+      },
+      zh: {
+        dir: "ltr", badge: "简体中文版 • 2026年12月7日生效",
+        title: "Veloker 隐私政策、服务条款与账号删除指南",
+        s1t: "1. 数据收集与肖像权保护",
+        s1: ["收集注册邮箱、显示名称、头像及用户主动上传的内容（帖子、Velok Video、消息）。", "本人肖像授权保护：包含他人清晰面部的特写内容需获得本人授权后方可公开展示。", "交友与占星功能在后台私密运行，隐藏真实年龄与敏感信息。"],
+        s2t: "2. 永久删除账号指南",
+        s2: ["应用内删除：打开 Veloker → 设置 → 永久删除账号并确认。", "邮件申请：使用注册邮箱发送邮件至 support@veloker.com，所有个人数据及 Velar 余额将在 7 天内永久删除。"],
+        s3t: "3. 安全标准与内容审核",
+        s3: ["对任何严重违规、诈骗及虚假账号采取零容忍政策。", "提供即时屏蔽与举报功能，违规内容将在 24 小时内处理。"],
+        s4t: "4. 服务条款、Velar 单位与联盟链接",
+        s4: ["使用年龄需满 13 岁（交友功能需满 18 岁）。", "Velar 为应用内积分单位，不具有法定货币属性。"]
+      },
+      ja: {
+        dir: "ltr", badge: "日本語版 • 2026年12月7日発効",
+        title: "Veloker プライバシーポリシー・利用規約・アカウント削除",
+        s1t: "1. 収集データと肖像権保護",
+        s1: ["登録メールアドレス、表示名、プロフィール画像、および投稿コンテンツ（Velok Video、メッセージ等）を収集します。", "本人肖像同意保護：他者の顔が特定できるクローズアップコンテンツは、本人の同意後に公開されます。", "マッチング・占星術機能はバックグラウンドで非公開動作し、正確な年齢を非表示にします。"],
+        s2t: "2. アカウントの完全削除方法",
+        s2: ["アプリ内：Veloker → 設定 → アカウントを完全に削除 から実行できます。", "メール申請：登録メールから support@veloker.com へご連絡いただければ、7日以内に全データと Velar 残高を完全削除します。"],
+        s3t: "3. 安全基準とコンテンツ管理",
+        s3: ["深刻な違反コンテンツ、詐欺、なりすましを厳禁します。", "ブロック・通報機能を提供し、24時間以内に対応します。"],
+        s4t: "4. 利用規約・Velar単位・アフィリエイト",
+        s4: ["対象年齢は13歳以上（マッチング機能は18歳以上）です。", "Velar はアプリ内専用の報酬単位であり、法定通貨ではありません。"]
+      },
+      ko: {
+        dir: "ltr", badge: "한국어 버전 • 2026년 12월 7일 시행",
+        title: "Veloker 개인정보 처리방침, 이용약관 및 계정 삭제",
+        s1t: "1. 수집 정보 및 초상권 보호",
+        s1: ["가입 이메일, 표시 이름, 프로필 사진 및 사용자가 업로드한 게시물, Velok Video, 메시지를 수집합니다.", "본인 초상권 동의 보호: 타인의 얼굴이 식별되는 근접 미디어는 본인 승인 후 공개됩니다.", "데이팅 및 점성술 기능은 백그라운드에서 비공개로 작동하며 실제 나이를 숨깁니다."],
+        s2t: "2. 계정 영구 삭제 안내",
+        s2: ["앱 내 삭제: Veloker → 설정 → 계정 영구 삭제에서 즉시 진행할 수 있습니다.", "이메일 요청: 등록된 이메일로 support@veloker.com 에 요청 시 7일 이내에 모든 데이터와 Velar 잔액이 영구 삭제됩니다."],
+        s3t: "3. 안전 표준 및 운영 정책",
+        s3: ["심각한 학대, 사기, 사칭 계정에 대해 무관용 원칙을 적용합니다.", "차단 및 신고 기능을 제공하며 24시간 이내에 검토 및 조치합니다."],
+        s4t: "4. 이용약관, Velar 단위 및 제휴 링크",
+        s4: ["만 13세 이상 이용 가능(데이팅 기능은 만 18세 이상).", "Velar는 앱 내 전용 포인트 단위로 법정 화폐가 아닙니다."]
+      },
+      id: {
+        dir: "ltr", badge: "Bahasa Indonesia • Berlaku 7 Des 2026",
+        title: "Kebijakan Privasi, Ketentuan Layanan & Penghapusan Akun Veloker",
+        s1t: "1. Pengumpulan Data & Perlindungan Citra Pemilik",
+        s1: ["Mengumpulkan email pendaftaran, nama tampilan, foto profil, dan konten unggahan (Velok Video, pesan).", "Perlindungan Izin Wajah Pemilik: Media jarak dekat yang menampilkan wajah orang lain memerlukan persetujuan pemilik sebelum ditampilkan ke publik.", "Fitur kencan & astrologi berjalan secara pribadi di latar belakang."],
+        s2t: "2. Penghapusan Akun Permanen",
+        s2: ["Di Dalam Aplikasi: Buka Veloker → Pengaturan → Hapus Akun Permanen.", "Melalui Email: Kirim permintaan dari email terdaftar ke support@veloker.com; seluruh data dan saldo Velar akan dihapus permanen dalam 7 hari."],

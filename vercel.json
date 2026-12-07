@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/u/:username", "destination": "/u.html" },
+    { "source": "/sound/:soundId", "destination": "/u.html" }
+  ]
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloker Profile & QR Connect</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #070B10; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
+    .box { max-width: 420px; width: 100%; background: #101620; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 32px 24px; }
+    .logo { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #38BDF8, #0284C7); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; margin: 0 auto 16px; }
+    h1 { font-size: 20px; margin-bottom: 6px; }
+    .handle { color: #38BDF8; font-size: 16px; font-weight: 600; margin-bottom: 16px; word-break: break-all; }
+    p { color: #9CA3AF; font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
+    .btn { display: block; width: 100%; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 700; text-decoration: none; margin-bottom: 12px; cursor: pointer; border: none; }
+    .btn-primary { background: #38BDF8; color: #070B10; }
+    .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; }
+    .footer-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #6B7280; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="logo">V</div>
+    <h1 id="title">Veloker Verified Profile</h1>
+    <div id="handle" class="handle">@veloker</div>
+    <p id="desc">Open this profile directly in the Veloker app to connect, chat securely, and protect your personal privacy.</p>
+    <a id="openAppBtn" href="#" class="btn btn-primary">Open in Veloker App</a>
+    <a id="storeBtn" href="https://google.com" class="btn btn-secondary">Get Veloker on Google Play</a>
+    <a href="/privacy" class="footer-link">Privacy Policy & Terms • veloker.com</a>
+  </div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const id = pathParts[1] || 'veloker';
+    const isSound = pathParts[0] === 'sound';
+    document.getElementById('handle').textContent = isSound ? ('Sound ID: ' + id) : ('@' + id);
+
+    const deepLink = 'veloker://' + (isSound ? 'sound/' : 'u/') + encodeURIComponent(id);
+    document.getElementById('openAppBtn').href = deepLink;
+
+    setTimeout(() => { window.location.href = deepLink; }, 400);
+  </script>
+</body>
+</html>
