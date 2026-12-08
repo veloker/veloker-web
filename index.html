@@ -17,9 +17,11 @@
     .drop-menu.open { display: block; }
     .drop-item { width: 100%; background: transparent; border: none; color: #cbd5e1; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; text-align: left; }
     .drop-item:hover, .drop-item.active { background: rgba(34,211,238,.16); color: #22d3ee; }
-    .emblem { display: flex; justify-content: center; margin-bottom: 16px; }
-    .ring { width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.14) 0%, rgba(16,185,129,.04) 55%, transparent 72%); border: 1px solid rgba(34,211,238,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 35px rgba(34,211,238,.12); }
-    .v-box { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg, #162235, #0b111e); border: 1px solid rgba(251,191,36,.35); display: flex; align-items: center; justify-content: center; }
+       .emblem { display: flex; justify-content: center; margin-bottom: 18px; }
+    .ring { width: 124px; height: 124px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.16) 0%, rgba(16,185,129,.05) 55%, transparent 72%); border: 1px solid rgba(34,211,238,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; box-shadow: 0 0 40px rgba(34,211,238,.16), inset 0 0 20px rgba(34,211,238,.08); }
+    .ring::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; border: 1px dashed rgba(251,191,36,.42); }
+    .ring::after { content: ""; position: absolute; inset: 14px; border-radius: 50%; border: 1px solid rgba(34,211,238,.22); }
+    .v-box { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(145deg, #132033, #080d17); border: 1px solid rgba(251,191,36,.35); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.7); z-index: 2; }
     h1 { text-align: center; font-size: 23px; font-weight: 800; margin-bottom: 6px; color: #fff; }
     h1 span { color: #22d3ee; }
     .sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 22px; }
@@ -50,14 +52,27 @@
       <div class="lang-wrap">
         <button type="button" class="lang-btn" onclick="tog('l-drop')">🌐 <span id="t-lang">VI ▾</span></button>
         <div class="drop-menu" id="l-drop"></div>
-      </div>
-    </div>
-    <div class="emblem">
+        <div class="emblem">
       <div class="ring">
         <div class="v-box">
-          <svg width="26" height="26" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#fbbf24"/><stop offset="50%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><path d="M6 8C6 6.5 7.5 5.5 9 6.5L16 14L23 6.5C24.5 5.5 26 6.5 26 8L18 25C17 26.8 15 26.8 14 25L6 8Z" fill="url(#g)"/></svg>
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
+            <defs>
+              <linearGradient id="goldSide" x1="6" y1="8" x2="20" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a"/><stop offset="45%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>
+              </linearGradient>
+              <linearGradient id="cyanSide" x1="34" y1="8" x2="18" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e0f2fe"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0e7490"/>
+              </linearGradient>
+            </defs>
+            <path d="M9 12C9 9.2 12.2 8 14.5 10.2L20 15.8L25.5 10.2C27.8 8 31 9.2 31 12C31 14.2 29.6 16.5 27.5 19.5L21.6 31.2C20.9 32.6 19.1 32.6 18.4 31.2L12.5 19.5C10.4 16.5 9 14.2 9 12Z" stroke="url(#goldSide)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M20 15.8L25.5 10.2C27.8 8 31 9.2 31 12C31 14.2 29.6 16.5 27.5 19.5L21.6 31.2C20.9 32.6 19.5 32.4 19 31.4" stroke="url(#cyanSide)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
-        <span style="color:#22d3ee;font-size:13px;margin-top:5px;">Fingerprint</span>
+        <svg style="margin-top:6px;color:#38bdf8;z-index:2;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/>
+        </svg>
+      </div>
+    </div>
       </div>
     </div>
     <h1 id="t-title">Chào mừng đến <span>Veloker</span></h1>
@@ -158,7 +173,6 @@
       setTimeout(()=>t.style.display='none',3500);
     }
     document.addEventListener('click',e=>{ if(!e.target.closest('.lang-wrap')&&!e.target.closest('.inp-grp')){ document.getElementById('l-drop').classList.remove('open'); document.getElementById('c-drop').classList.remove('open'); }});
-    rndL(); rndC(C);
-  </script>
+    rndL(); rndC(C);  </script>
 </body>
 </html>
