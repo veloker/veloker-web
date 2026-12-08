@@ -1,44 +1,164 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veloker Profile & QR Connect</title>
+  <title>Veloker — Chào mừng đến Veloker</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #070B10; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; text-align: center; }
-    .box { max-width: 420px; width: 100%; background: #101620; border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 32px 24px; }
-    .logo { width: 64px; height: 64px; border-radius: 18px; background: linear-gradient(135deg, #38BDF8, #0284C7); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; margin: 0 auto 16px; }
-    h1 { font-size: 20px; margin-bottom: 6px; }
-    .handle { color: #38BDF8; font-size: 16px; font-weight: 600; margin-bottom: 16px; word-break: break-all; }
-    p { color: #9CA3AF; font-size: 14px; line-height: 1.5; margin-bottom: 24px; }
-    .btn { display: block; width: 100%; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: 700; text-decoration: none; margin-bottom: 12px; cursor: pointer; border: none; }
-    .btn-primary { background: #38BDF8; color: #070B10; }
-    .btn-secondary { background: rgba(255,255,255,0.08); color: #fff; }
-    .footer-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #6B7280; text-decoration: none; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { min-height: 100vh; background: radial-gradient(circle at 50% 25%, #0a1929 0%, #05080f 65%, #03050a 100%); color: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .card { width: 100%; max-width: 440px; background: linear-gradient(180deg, rgba(13,21,34,.96) 0%, rgba(9,14,24,.98) 100%); border: 1px solid rgba(56,189,248,.14); border-radius: 28px; padding: 26px 24px 22px; box-shadow: 0 25px 60px rgba(0,0,0,.75); }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; position: relative; }
+    .badge-sec { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.25); color: #34d399; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .lang-wrap { position: relative; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; background: rgba(30,41,59,.8); border: 1px solid rgba(148,163,184,.2); color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .lang-btn:hover { border-color: #22d3ee; }
+    .drop-menu { position: absolute; top: 38px; right: 0; width: 190px; max-height: 260px; overflow-y: auto; background: #0f172a; border: 1px solid rgba(56,189,248,.3); border-radius: 14px; padding: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.9); display: none; z-index: 50; }
+    .drop-menu.open { display: block; }
+    .drop-item { width: 100%; background: transparent; border: none; color: #cbd5e1; padding: 8px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; text-align: left; }
+    .drop-item:hover, .drop-item.active { background: rgba(34,211,238,.16); color: #22d3ee; }
+    .emblem { display: flex; justify-content: center; margin-bottom: 16px; }
+    .ring { width: 108px; height: 108px; border-radius: 50%; background: radial-gradient(circle, rgba(34,211,238,.14) 0%, rgba(16,185,129,.04) 55%, transparent 72%); border: 1px solid rgba(34,211,238,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 0 35px rgba(34,211,238,.12); }
+    .v-box { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(145deg, #162235, #0b111e); border: 1px solid rgba(251,191,36,.35); display: flex; align-items: center; justify-content: center; }
+    h1 { text-align: center; font-size: 23px; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    h1 span { color: #22d3ee; }
+    .sub { text-align: center; font-size: 13px; color: #94a3b8; margin-bottom: 22px; }
+    .inp-grp { display: flex; align-items: center; background: rgba(15,23,42,.85); border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 4px 14px; height: 48px; margin-bottom: 14px; position: relative; }
+    .inp-grp:focus-within { border-color: #22d3ee; }
+    .c-btn { background: transparent; border: none; border-right: 1px solid rgba(148,163,184,.2); padding-right: 10px; margin-right: 10px; color: #e2e8f0; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .c-btn span { color: #38bdf8; }
+    .c-drop { left: 0; right: auto; top: 50px; width: 250px; }
+    .c-search { width: 100%; background: #090e18; border: 1px solid rgba(148,163,184,.25); border-radius: 8px; padding: 6px 10px; color: #fff; font-size: 12.5px; margin-bottom: 6px; outline: none; }
+    .main-inp { flex: 1; background: transparent; border: none; outline: none; color: #f8fafc; font-size: 13.5px; width: 100%; }
+    .btn-go { width: 100%; height: 48px; border: none; border-radius: 999px; background: linear-gradient(90deg, #06b6d4 0%, #10b981 100%); color: #03151a; font-size: 14.5px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(16,185,129,.25); }
+    .reg { text-align: center; margin: 16px 0 20px; font-size: 12.5px; color: #94a3b8; }
+    .reg a { color: #38bdf8; text-decoration: underline; font-weight: 600; cursor: pointer; }
+    .div-line { height: 1px; background: rgba(148,163,184,.12); margin-bottom: 16px; }
+    .soc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+    .soc-btn { height: 40px; border-radius: 12px; background: rgba(20,29,46,.85); border: 1px solid rgba(148,163,184,.16); color: #e2e8f0; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .soc-btn:hover { border-color: #38bdf8; color: #fff; }
+    .footer { text-align: center; font-size: 11.5px; color: #64748b; line-height: 1.6; }
+    .footer a { color: #94a3b8; text-decoration: none; margin: 0 4px; }
+    .footer a:hover { color: #22d3ee; text-decoration: underline; }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #0f172a; border: 1px solid #22d3ee; color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; display: none; z-index: 99; max-width: 90vw; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="logo">V</div>
-    <h1 id="title">Veloker Verified Profile</h1>
-    <div id="handle" class="handle">@veloker</div>
-    <p id="desc">Open this profile directly in the Veloker app to connect, chat securely, and protect your personal privacy.</p>
-    <a id="openAppBtn" href="#" class="btn btn-primary">Open in Veloker App</a>
-    <a id="storeBtn" href="https://google.com" class="btn btn-secondary">Get Veloker on Google Play</a>
-    <a href="/privacy" class="footer-link">Privacy Policy & Terms • veloker.com</a>
+  <div class="card">
+    <div class="top-bar">
+      <div class="badge-sec">🛡️ <span id="t-sec">Bảo mật đa lớp</span></div>
+      <div class="lang-wrap">
+        <button type="button" class="lang-btn" onclick="tog('l-drop')">🌐 <span id="t-lang">VI ▾</span></button>
+        <div class="drop-menu" id="l-drop"></div>
+      </div>
+    </div>
+    <div class="emblem">
+      <div class="ring">
+        <div class="v-box">
+          <svg width="26" height="26" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#fbbf24"/><stop offset="50%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs><path d="M6 8C6 6.5 7.5 5.5 9 6.5L16 14L23 6.5C24.5 5.5 26 6.5 26 8L18 25C17 26.8 15 26.8 14 25L6 8Z" fill="url(#g)"/></svg>
+        </div>
+        <span style="color:#22d3ee;font-size:13px;margin-top:5px;">Fingerprint</span>
+      </div>
+    </div>
+    <h1 id="t-title">Chào mừng đến <span>Veloker</span></h1>
+    <p class="sub" id="t-sub">Chạm vân tay hoặc nhập SĐT / Tên tài khoản</p>
+    <form onsubmit="event.preventDefault();msg()">
+      <div class="inp-grp">
+        <button type="button" class="c-btn" onclick="tog('c-drop')" id="b-c">VN <span>+84 ▾</span></button>
+        <div class="drop-menu c-drop" id="c-drop">
+          <input class="c-search" id="c-q" placeholder="Tìm nước / +84..." oninput="fltC()" />
+          <div id="c-list"></div>
+        </div>
+        <input class="main-inp" id="inp" placeholder="Số điện thoại hoặc Tên tài khoản" required />
+      </div>
+      <button type="submit" class="btn-go"><span id="t-go">Tiếp tục đăng nhập</span> →</button>
+    </form>
+    <div class="reg"><span id="t-no">Chưa có tài khoản?</span> <a onclick="msg()" id="t-reg">Đăng ký miễn phí</a></div>
+    <div class="div-line"></div>
+    <div class="soc-grid">
+      <button type="button" class="soc-btn" onclick="msg()">Google</button>
+      <button type="button" class="soc-btn" onclick="msg()">Facebook</button>
+      <button type="button" class="soc-btn" onclick="msg()">TikTok</button>
+      <button type="button" class="soc-btn" onclick="msg()">Apple</button>
+    </div>
+    <div class="footer">
+      <a href="/privacy.html#privacy" id="f-p">Chính sách quyền riêng tư</a> •
+      <a href="/privacy.html#terms" id="f-t">Điều khoản dịch vụ</a> •
+      <a href="/privacy.html#delete-account" id="f-d">Xóa tài khoản</a>
+      <div style="margin-top:6px;opacity:.7;">© 2026 Veloker • support@veloker.com</div>
+    </div>
   </div>
-
+  <div class="toast" id="toast"></div>
   <script>
-    const pathParts = window.location.pathname.split('/').filter(Boolean);
-    const id = pathParts[1] || 'veloker';
-    const isSound = pathParts[0] === 'sound';
-    document.getElementById('handle').textContent = isSound ? ('Sound ID: ' + id) : ('@' + id);
-
-    const deepLink = 'veloker://' + (isSound ? 'sound/' : 'u/') + encodeURIComponent(id);
-    document.getElementById('openAppBtn').href = deepLink;
-
-    setTimeout(() => { window.location.href = deepLink; }, 400);
+    const L=[
+      {c:'vi',s:'VI',n:'Tiếng Việt',d:'VN',sec:'Bảo mật đa lớp',ti:'Chào mừng đến <span>Veloker</span>',su:'Chạm vân tay hoặc nhập SĐT / Tên tài khoản',ph:'Số điện thoại hoặc Tên tài khoản',go:'Tiếp tục đăng nhập',no:'Chưa có tài khoản?',rg:'Đăng ký miễn phí',p:'Chính sách quyền riêng tư',t:'Điều khoản dịch vụ',dl:'Xóa tài khoản',ms:'Mở ứng dụng Veloker trên Android để đăng nhập ZK-KYC.'},
+      {c:'en',s:'EN',n:'English',d:'US',sec:'Multi-layer Security',ti:'Welcome to <span>Veloker</span>',su:'Touch fingerprint or enter Phone / Username',ph:'Phone number or Username',go:'Continue to Sign In',no:"Don't have an account?",rg:'Sign up for free',p:'Privacy Policy',t:'Terms of Service',dl:'Delete Account',ms:'Open Veloker Android app to sign in with ZK-KYC.'},
+      {c:'zh',s:'ZH',n:'中文 (简体)',d:'CN',sec:'多层安全防护',ti:'欢迎来到 <span>Veloker</span>',su:'触控指纹或输入手机号 / 用户名',ph:'手机号码或用户名',go:'继续登录',no:'还没有账号？',rg:'免费注册',p:'隐私政策',t:'服务条款',dl:'注销账号',ms:'请在 Android 上打开 Veloker 应用进行安全登录。'},
+      {c:'ja',s:'JA',n:'日本語',d:'JP',sec:'多層セキュリティ',ti:'<span>Veloker</span> へようこそ',su:'指紋認証または電話番号・ユーザー名',ph:'電話番号またはユーザー名',go:'ログインを続ける',no:'アカウントをお持ちでないですか？',rg:'無料登録',p:'プライバシーポリシー',t:'利用規約',dl:'アカウント削除',ms:'Android版Velokerアプリを開いてログインしてください。'},
+      {c:'ko',s:'KO',n:'한국어',d:'KR',sec:'다중 계층 보안',ti:'<span>Veloker</span>에 오신 것을 환영합니다',su:'지문 터치 또는 전화번호 / 사용자 이름',ph:'전화번호 또는 사용자 이름',go:'계속 로그인',no:'계정이 없으신가요?',rg:'무료 가입',p:'개인정보 처리방침',t:'서비스 약관',dl:'계정 삭제',ms:'Android용 Veloker 앱을 열어 로그인해 주세요.'},
+      {c:'id',s:'ID',n:'Bahasa Indonesia',d:'ID',sec:'Keamanan Berlapis',ti:'Selamat datang di <span>Veloker</span>',su:'Sentuh sidik jari atau masukkan No. HP',ph:'Nomor telepon atau Username',go:'Lanjutkan Masuk',no:'Belum punya akun?',rg:'Daftar gratis',p:'Kebijakan Privasi',t:'Ketentuan Layanan',dl:'Hapus Akun',ms:'Buka aplikasi Veloker di Android untuk masuk.'},
+      {c:'ar',s:'AR',n:'العربية',d:'SA',sec:'أمان متعدد الطبقات',ti:'مرحبًا بك في <span>Veloker</span>',su:'أدخل رقم الهاتف أو اسم المستخدم',ph:'رقم الهاتف أو اسم المستخدم',go:'متابعة الدخول',no:'ليس لديك حساب؟',rg:'سجّل مجانًا',p:'سياسة الخصوصية',t:'شروط الخدمة',dl:'حذف الحساب',ms:'افتح تطبيق Veloker على أندرويد لتسجيل الدخول.'},
+      {c:'pt',s:'PT',n:'Português',d:'BR',sec:'Segurança Multicamadas',ti:'Bem-vindo ao <span>Veloker</span>',su:'Insira Telefone ou Usuário',ph:'Número de telefone ou Usuário',go:'Continuar para Entrar',no:'Não tem conta?',rg:'Cadastre-se grátis',p:'Política de Privacidade',t:'Termos de Serviço',dl:'Excluir Conta',ms:'Abra o app Veloker no Android para entrar.'},
+      {c:'hi',s:'HI',n:'हिन्दी',d:'IN',sec:'बहु-स्तरीय सुरक्षा',ti:'<span>Veloker</span> में आपका स्वागत है',su:'फ़ोन नंबर या यूज़रनेम दर्ज करें',ph:'फ़ोन नंबर या यूज़रनेम',go:'साइन इन जारी रखें',no:'खाता नहीं है?',rg:'निःशुल्क साइन अप करें',p:'गोपनीयता नीति',t:'सेवा की शर्तें',dl:'खाता हटाएं',ms:'साइन इन करने के लिए Android पर Veloker ऐप खोलें।'},
+      {c:'es',s:'ES',n:'Español',d:'ES',sec:'Seguridad Multicapa',ti:'Bienvenido a <span>Veloker</span>',su:'Ingresa Teléfono o Usuario',ph:'Número de teléfono o Usuario',go:'Continuar',no:'¿No tienes cuenta?',rg:'Regístrate gratis',p:'Política de Privacidad',t:'Términos de Servicio',dl:'Eliminar Cuenta',ms:'Abre la app Veloker en Android para iniciar sesión.'},
+      {c:'fr',s:'FR',n:'Français',d:'FR',sec:'Sécurité Multicouche',ti:'Bienvenue sur <span>Veloker</span>',su:'Entrez Téléphone ou Identifiant',ph:'Numéro de téléphone ou Identifiant',go:'Continuer',no:'Pas de compte ?',rg:'Inscription gratuite',p:'Confidentialité',t:'Conditions',dl:'Supprimer le compte',ms:'Ouvrez Veloker sur Android pour vous connecter.'},
+      {c:'de',s:'DE',n:'Deutsch',d:'DE',sec:'Mehrschichtige Sicherheit',ti:'Willkommen bei <span>Veloker</span>',su:'Telefon oder Benutzername eingeben',ph:'Telefonnummer oder Benutzername',go:'Weiter',no:'Noch kein Konto?',rg:'Kostenlos registrieren',p:'Datenschutz',t:'Nutzungsbedingungen',dl:'Konto löschen',ms:'Öffnen Sie die Veloker Android-App zum Anmelden.'},
+      {c:'ru',s:'RU',n:'Русский',d:'RU',sec:'Многоуровневая защита',ti:'Добро пожаловать в <span>Veloker</span>',su:'Введите телефон или логин',ph:'Номер телефона или логин',go:'Продолжить вход',no:'Нет аккаунта?',rg:'Регистрация',p:'Конфиденциальность',t:'Условия',dl:'Удалить аккаунт',ms:'Откройте приложение Veloker на Android для входа.'}
+    ];
+    const C=[
+      {i:'VN',d:'+84',n:'Vietnam'},{i:'US',d:'+1',n:'United States'},{i:'JP',d:'+81',n:'Japan'},{i:'KR',d:'+82',n:'South Korea'},
+      {i:'CN',d:'+86',n:'China'},{i:'TW',d:'+886',n:'Taiwan'},{i:'HK',d:'+852',n:'Hong Kong'},{i:'SG',d:'+65',n:'Singapore'},
+      {i:'TH',d:'+66',n:'Thailand'},{i:'ID',d:'+62',n:'Indonesia'},{i:'MY',d:'+60',n:'Malaysia'},{i:'PH',d:'+63',n:'Philippines'},
+      {i:'LA',d:'+856',n:'Laos'},{i:'KH',d:'+855',n:'Cambodia'},{i:'IN',d:'+91',n:'India'},{i:'AU',d:'+61',n:'Australia'},
+      {i:'GB',d:'+44',n:'United Kingdom'},{i:'FR',d:'+33',n:'France'},{i:'DE',d:'+49',n:'Germany'},{i:'ES',d:'+34',n:'Spain'},
+      {i:'IT',d:'+39',n:'Italy'},{i:'RU',d:'+7',n:'Russia'},{i:'BR',d:'+55',n:'Brazil'},{i:'CA',d:'+1',n:'Canada'},
+      {i:'MX',d:'+52',n:'Mexico'},{i:'SA',d:'+966',n:'Saudi Arabia'},{i:'AE',d:'+971',n:'UAE'},{i:'TR',d:'+90',n:'Turkey'}
+    ];
+    let curL=L[0], curC=C[0];
+    function tog(id){
+      ['l-drop','c-drop'].forEach(x=>{ if(x!==id) document.getElementById(x).classList.remove('open'); });
+      document.getElementById(id).classList.toggle('open');
+      if(id==='c-drop'){ document.getElementById('c-q').value=''; rndC(C); }
+    }
+    function rndL(){
+      document.getElementById('l-drop').innerHTML=L.map(x=>`<button type="button" class="drop-item ${x.c===curL.c?'active':''}" onclick="setL('${x.c}')"><span>${x.n}</span><span>${x.s}</span></button>`).join('');
+    }
+    function rndC(arr){
+      document.getElementById('c-list').innerHTML=arr.map(x=>`<button type="button" class="drop-item ${x.i===curC.i?'active':''}" onclick="setC('${x.i}')"><span>${x.n}</span><span style="color:#38bdf8">${x.d}</span></button>`).join('');
+    }
+    function fltC(){
+      const q=document.getElementById('c-q').value.toLowerCase();
+      rndC(C.filter(x=>x.n.toLowerCase().includes(q)||x.i.toLowerCase().includes(q)||x.d.includes(q)));
+    }
+    function setC(iso){
+      curC=C.find(x=>x.i===iso)||C[0];
+      document.getElementById('b-c').innerHTML=`${curC.i} <span>${curC.d} ▾</span>`;
+      document.getElementById('c-drop').classList.remove('open');
+    }
+    function setL(code){
+      curL=L.find(x=>x.c===code)||L[0];
+      document.getElementById('t-sec').textContent=curL.sec;
+      document.getElementById('t-lang').textContent=`${curL.s} ▾`;
+      document.getElementById('t-title').innerHTML=curL.ti;
+      document.getElementById('t-sub').textContent=curL.su;
+      document.getElementById('inp').placeholder=curL.ph;
+      document.getElementById('t-go').textContent=curL.go;
+      document.getElementById('t-no').textContent=curL.no;
+      document.getElementById('t-reg').textContent=curL.rg;
+      document.getElementById('f-p').textContent=curL.p;
+      document.getElementById('f-t').textContent=curL.t;
+      document.getElementById('f-d').textContent=curL.dl;
+      setC(curL.d);
+      document.getElementById('l-drop').classList.remove('open');
+      rndL();
+    }
+    function msg(){
+      const t=document.getElementById('toast');
+      t.textContent=curL.ms; t.style.display='block';
+      setTimeout(()=>t.style.display='none',3500);
+    }
+    document.addEventListener('click',e=>{ if(!e.target.closest('.lang-wrap')&&!e.target.closest('.inp-grp')){ document.getElementById('l-drop').classList.remove('open'); document.getElementById('c-drop').classList.remove('open'); }});
+    rndL(); rndC(C);
   </script>
 </body>
 </html>
