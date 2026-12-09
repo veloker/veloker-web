@@ -20,7 +20,7 @@
     .emblem { display: flex; justify-content: center; margin-bottom: 22px; }
     .ring { width: 128px; height: 128px; border-radius: 50%; background: linear-gradient(to bottom, rgba(6,182,212,.15), transparent); border: 1px solid rgba(34,211,238,.25); box-shadow: 0 0 50px rgba(34,211,238,.2); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .ring::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px dashed rgba(34,211,238,.5); animation: spin 12s linear infinite; pointer-events: none; }
-      .ring::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; border: 1px solid rgba(212,175,55,.55); box-shadow: 0 0 10px rgba(212,175,55,.15), inset 0 0 14px rgba(212,175,55,.12); pointer-events: none; }
+        .ring::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; border-top: 2px solid rgba(252,211,77,.65); border-bottom: 2px solid rgba(252,211,77,.65); border-left: 1px solid rgba(252,211,77,.18); border-right: 1px solid rgba(252,211,77,.18); animation: spinRev 7s linear infinite; pointer-events: none; }
     .wave { position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(34,211,238,.2); animation: rippleOut 3s cubic-bezier(0,0,.2,1) infinite; pointer-events: none; }
     @keyframes spin { 100% { transform: rotate(360deg); } }
     @keyframes spinRev { 100% { transform: rotate(-360deg); } }
